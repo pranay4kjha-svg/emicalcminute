@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <title>Discount Calculator</title>
+      <script>
+      function sidepop() {
+            document.getElementById("sidepanel").style.width = "250px";
+            document.getElementById("sidepanel").style.left = "0";
+        }
+        function closeSidePanel() {
+            document.getElementById("sidepanel").style.width = "0";
+            document.getElementById("sidepanel").style.left = "-250px";
+        }
+        function calculateDiscount() {
+            let originalPrice = parseFloat(document.getElementById("originalPrice").value);
+            let discountPercentage = parseFloat(document.getElementById("discountPercentage").value);
+            if (isNaN(originalPrice) || isNaN(discountPercentage)) {
+                alert("Please enter valid numbers for both fields.");
+                return;
+            }
+            let discountAmount = (originalPrice * discountPercentage) / 100;
+            let finalPrice = originalPrice - discountAmount;
+            document.getElementById("result").innerText = "Discount Amount:" + discountAmount.toFixed(0);   
+            document.getElementById("resultdis").innerText += "Final Price: " + (originalPrice - (discountAmount.toFixed(0)));
+          } 
+      </script>
+      <style>
+         body{
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('huhuimg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            text-align: center;
+         }
+         .result {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+            color: #090909;
+         }
+         .closebtn {
+            position: absolute;
+            top: 0;
+            right: 25px;
+            font-size: 36px;
+            margin-left: 50px;
+         }
+         .closebtn:hover {
+            color: #f00
+         }
+      
+         .hamburgur {
+             font-size: 50px;
+            cursor: pointer;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: #000;
+         }
+         .hamburgur:hover {
+            color: #f00;
+         }
+        .sidepanel {
+            height: 35%;
+            width: 0;
+            position: fixed;
+            z-index: 1;
+            top: 0;
+            left:-250px;
+            background-color: #1b1b1b;
+            overflow-x: hidden;
+            transition: 0.5s;
+        }
+        .sidepanel a {
+            display: block;
+            width: 100%;
+            padding: 12px 20px;
+            margin: 8px 0;
+
+            border-radius: 8px;
+            color: #ccc;
+            text-decoration: none; 
+
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        .sidepanel a:hover {
+            background-color: #575757;
+            color: #fff;   
+        }
+      </style>
+   </head>
+   <body>
+      <div>
+         <span class="hamburgur" onclick="sidepop()">≡</span>
+      </div>
+      <div id="sidepanel" class="sidepanel">
+         <a href="index.html">EMI Calculator</a>
+         <a href="huhu.html">Loan Eligibility Calculator</a>
+         <span class="closebtn" onclick="closeSidePanel()">&times;</span>
+      </div>
+      <h1>Discount Calculator</h1>
+      <input type="number" id="originalPrice" placeholder="Enter original price">
+      <input type="number" id="discountPercentage" placeholder="Enter discount percentage">
+      <button onclick="calculateDiscount()">Calculate</button>
+      <p id="result" class="result"></p> 
+      <p id="resultdis" class="result"></p>
+   </body>
+</html>
+

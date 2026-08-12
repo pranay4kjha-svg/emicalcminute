@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <title>Loan Eligibility Calculator</title>
+      <script>
+      function sidepop() {
+            document.getElementById("sidepanel").style.width = "250px";
+            document.getElementById("sidepanel").style.left = "0";
+        }
+        function closeSidePanel() {
+            document.getElementById("sidepanel").style.width = "0";
+            document.getElementById("sidepanel").style.left = "-250px";
+        }
+        function calculateLoanEligibility() {
+            let income = document.getElementById("income").value;
+            let existingemi = document.getElementById("existingemi").value;
+            let intrestRate = document.getElementById("interestRate").value;
+            let foir= document.getElementById("foir").value;
+            let age = document.getElementById("age").value;
+            if(isNaN(income) || income <= 0 || isNaN(intrestRate) || intrestRate < 0 || isNaN(foir) || foir <= 0 || isNaN(age) || age <= 0){
+                alert("Please enter valid positive numbers for all fields.");
+                return;
+            }
+            let maxEMI = (income * foir) / 100 - existingemi;
+            let monthlyRate = intrestRate / 1200;
+            let tenure = 60-age;
+            if(tenure >=20){
+                tenure = 20;
+            }
+            if(age >= 60){
+               tenure =10;
+            }
+            let maxLoanAmount = (maxEMI * (Math.pow(1 + monthlyRate, tenure) - 1)) / (monthlyRate * Math.pow(1 + monthlyRate, tenure));
+            document.getElementById("maxLoanAmount").innerText = 'Maximum Loan Amount: ₹' + maxLoanAmount.toFixed(2);
+            document.getElementById("tenure").innerText = 'Tenure: ' + tenure + ' years';
+            console.log('Loan Eligibility Calculation: Income=' + income + ', Existing EMI=' + existingemi + ', Maximum Loan Amount=' + maxLoanAmount.toFixed(2));
+        }
+      </script>
+      <style>
+         body{
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url(huhuimg2.jpg);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            text-align: center;
+            
+         }
+         .closebtn {
+            position: absolute;
+            top: 0;
+            right: 25px;
+            font-size: 36px;
+            margin-left: 50px;
+         }
+         .closebtn:hover {
+            color: #f00
+         }
+      
+         .hamburgur {
+            font-size: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: #000;
+
+         }
+         .hamburgur:hover {
+            color: #f00;
+         }
+         .calculator {
+            display: flex;
+            flex-direction: row;
+            width: 300px;
+            margin-top: 20px;
+            position: absolute;
+            left: 13.5%;
+            top: 20%;
+         }
+        .sidepanel {
+            height: 35%;
+            width: 0;
+            position: fixed;
+            z-index: 1;
+            top: 0;
+            left:-250px;
+            background-color: #2d2c2b;
+            overflow-x: hidden;
+            transition: 0.5s;
+        }
+        .maxam {
+            background-color: #f1f1f1;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 120px;
+            color: #090909;
+        }
+        .sidepanel a {
+             display: block;       
+             width: 100%;            
+             padding: 12px 20px;
+             margin: 8px 0;         
+    
+             color: #ccc;
+             text-decoration: none;
+             border-radius: 8px;
+            
+             box-sizing: border-box;  /* prevents overflow */
+             transition: all 0.3s ease;
+        }
+        .sidepanel a:hover {
+            background-color: #575757;
+            color: #fff;
+        }
+        .calculate-btn {
+            margin-top: 140px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+         .calculate-btn:hover {
+               background-color: #d9a523;
+         }
+      </style>
+   </head>
+   <body>
+
+      <div>
+         <span class="hamburgur" onclick='sidepop()'>≡</span>
+      </div>
+      <div id="sidepanel" class="sidepanel">
+         <a href="index.html">EMI Calculator</a>
+         <a href="huhu1.html">Discount Calculator</a>
+         <span class="closebtn" onclick="closeSidePanel()">&times;</span>
+      </div>
+      <h1>Loan Eligibility Calculator</h1>
+      <div class="calculator">
+        <input type="number" id="income" placeholder="Monthly Income (₹)" required>
+        <input type="number" id="existingemi" placeholder="Existing EMI (₹)" required>
+        <input type="number" id="interestRate" placeholder="Interest Rate (%)" required>
+        <input type="number" id="foir" placeholder="FOIR (%)" required>
+        <input type="number" id="age" placeholder="Age (Years)" required>
+      </div>
+     
+      <button class="calculate-btn" onclick="calculateLoanEligibility()">Calculate Loan Eligibility</button>
+      <div class="maxam">
+        <p id="maxLoanAmount" ></p>
+        <p id="tenure"></p>
+      </div>
+     
+   </body>
+</html>
+

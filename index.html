@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <title>EMI Calculator</title>
+      <meta name="google-site-verification" content="U6m3kfh4ruYqz7refi9rS1Nj1oJ_KZd61u1Exjd25QY" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <style>
+        .title{
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 2.1em;
+            color: rgb(34, 11, 11);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+    
+        body{
+            background-image: url('huhuimg3.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+        .hamburgur {
+            font-size: 50px;
+            cursor: pointer;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: #000;
+        }
+        .hamburgur:hover {
+            color: #f00;
+        }
+        .sidepanel {
+            height: 40%;
+            width: 12%;
+            position: fixed;
+            z-index: 1;
+            top: 0;
+            left:-250px;
+            background-color: #302e2f;
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 60px;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            text-decoration: bold;
+        }
+        .sidepanel a {
+             display: block;          /* makes it a full box */
+             width: 100%;             /* take full sidebar width */
+             padding: 12px 20px;
+             margin: 8px 0;           /* remove side margin issue */
+    
+             color: #ccc;
+             text-decoration: none;
+             border-radius: 8px;
+            
+             box-sizing: border-box;  /* prevents overflow */
+             transition: all 0.3s ease;
+        }
+        .sidepanel a:hover {
+            background-color: #575757;
+            color: #fff;
+        }
+           
+        
+        .closebtn {
+            position: absolute;
+            top: 0;
+            right: 25px;
+            font-size: 36px;
+            margin-left: 50px;
+        }
+        .closebtn:hover {
+            color: #f00
+        }
+      </style>
+      <script>
+        function calculateEMI() {
+            let p =document.getElementById("principal").value;
+            let r =document.getElementById("rate").value;
+            let t =document.getElementById("time").value;
+            if(isNaN(p) || isNaN(r) || isNaN(t) || p <= 0 || t <= 0){
+                alert("Please enter valid positive numbers for all fields.");
+                return;
+            }
+            let v = r/1200;
+            let vt = t*12;
+            let emi;
+            if (r == 0) {
+                emi = p / vt;
+            } else {
+                emi = (p * v * Math.pow(1 + v, vt)) / (Math.pow(1 + v, vt) - 1);
+            }
+            let total = emi * vt;
+            let totalinterest = total - p;
+            let eir = (totalinterest*100)/(p*t);
+            document.getElementById("emi").innerText = 'EMI: ₹' + emi.toFixed(2);
+            document.getElementById("total").innerText = 'Total Payment: ₹' + total.toFixed(2);
+            document.getElementById("totalinterest").innerText = 'Total Interest: ₹' + totalinterest.toFixed(2);
+            document.getElementById("eir").innerText = 'Effective Interest Rate: ' + eir.toFixed(2) + '%';
+            console.log('EMI Calculation: Principal=' + p + ', Rate=' + r + ', Time=' + t + ', EMI=' + emi.toFixed(2) + ', Total Payment=' + total.toFixed(2) + ', Total Interest=' + totalinterest.toFixed(2) + ', Effective Interest Rate=' + eir.toFixed(2) + '%');
+        }
+        function sidepop() {
+            document.getElementById("sidepanel").style.width = "250px";
+            document.getElementById("sidepanel").style.left = "0";
+            console.log("Side panel activated");
+        }
+        function closeSidePanel() {
+            document.getElementById("sidepanel").style.width  = "0";
+            document.getElementById("sidepanel").style.left = "-250px";
+            console.log("Side panel closed");
+        }
+      </script>
+   </head>
+    <body>
+        <div>
+            <span class="hamburgur" onclick="sidepop()">≡</span>
+        </div>
+        <div id="sidepanel" class="sidepanel">
+            <a href="huhu.html">Loan Eligibility Calculator</a>
+            <a href="huhu1.html">Discount Calculator</a>
+            <span class="closebtn" onclick="closeSidePanel()" style="position: absolute; top: 0; right: 25px; font-size: 36px; margin-left: 50px;">&times;</span>
+        </div>
+        <h1 class="title">EMI Calculator</h1>
+        <input type="number" id="principal" placeholder="Loan Amount/ Principal">
+        <input type="number" id="rate" placeholder="Interest Rate">
+        <input type="number" id="time" placeholder="Time in years">
+        <button onclick="calculateEMI()">Calculate EMI</button>
+        <p id="emi"></p>
+        <p id="eir"></p>
+        <p id="total"></p>
+        <p id="totalinterest"></p>
+    </body>
+</html>
